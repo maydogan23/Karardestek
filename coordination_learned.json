@@ -1,0 +1,70 @@
+{
+ "coordination_ablation_learned": {
+  "transfer_on_cost": [
+   6813.864177907652,
+   6804.476912837878,
+   6804.747265623185,
+   6771.588511941692,
+   6792.130559166345,
+   6805.743518909646,
+   6824.344710745045,
+   6779.860431871766,
+   6789.247786715022,
+   6791.994210090504
+  ],
+  "transfer_off_cost": [
+   7267.627216464701,
+   7268.952448187294,
+   7263.507599118722,
+   7267.310053621999,
+   7269.282040826948,
+   7297.519994197357,
+   7269.51058754043,
+   7268.615119598637,
+   7269.484680118776,
+   7269.026832170116
+  ],
+  "coordination_value_pct": 6.509123961680397,
+  "coordination_value_ci95_overseeds": [
+   6.371749674663179,
+   6.640064155830649
+  ],
+  "method": "learned_policy_ablation_matched_budget",
+  "note": "Value of transfer to the LEARNED policy: transfer-OFF agents trained with identical budget/seeds; only allow_transfer differs."
+ },
+ "coordination_ablation_clean_with_ci": {
+  "transfer_on_cost": [
+   7250.513305795448
+  ],
+  "transfer_off_cost": [
+   7555.642697804863
+  ],
+  "coordination_value_pct": 4.038430669810048,
+  "coordination_value_ci95": [
+   3.768506086719702,
+   4.2942504515650235
+  ],
+  "method": "clean_deterministic_heuristic_mechanism",
+  "per_policy": {
+   "balancing_transfer": {
+    "transfer_on": 7250.513305795448,
+    "transfer_off": 7555.642697804863,
+    "value_pct": 4.038430669810048,
+    "value_pct_ci95": [
+     3.768506086719702,
+     4.2942504515650235
+    ]
+   },
+   "deprivation_priority": {
+    "transfer_on": 7555.642697804863,
+    "transfer_off": 7555.642697804863,
+    "value_pct": 0.0,
+    "value_pct_ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "note": "Mechanism value via heuristic transfer on/off, with paired scenario-bootstrap 95% CI. See learned_coordination_value for the policy-learned coordination contribution."
+ }
+}

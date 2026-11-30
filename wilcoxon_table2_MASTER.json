@@ -1,0 +1,43 @@
+{
+  "test": "wilcoxon_signed_rank_paired_one_sided",
+  "eval_seeds": "9000-9059 (master bank)",
+  "n_seeds": 10,
+  "n_eval_scenarios": 60,
+  "n_updates": 2500,
+  "agent_mean_cost": 6797.799808580874,
+  "comparisons": {
+    "deprivation_priority": {
+      "agent_mean": 6797.799808580874,
+      "rival_mean": 7555.642697804863,
+      "wilcoxon_p": 8.147778971559672e-12,
+      "mannwhitney_p_check": 1.7383471766810982e-09,
+      "cliffs_delta": -0.6255555555555555,
+      "ci95_advantage": [
+        729.7753154884092,
+        786.8665885298503
+      ]
+    },
+    "balancing_transfer": {
+      "agent_mean": 6797.799808580874,
+      "rival_mean": 7250.513305795448,
+      "wilcoxon_p": 8.147778971559672e-12,
+      "mannwhitney_p_check": 3.664468343714134e-05,
+      "cliffs_delta": -0.42,
+      "ci95_advantage": [
+        421.2334383509412,
+        484.1466303198397
+      ]
+    },
+    "greedy_proportional": {
+      "agent_mean": 6797.799808580874,
+      "rival_mean": 7587.941363212673,
+      "wilcoxon_p": 8.147778971559672e-12,
+      "mannwhitney_p_check": 7.774830953855382e-10,
+      "cliffs_delta": -0.6394444444444445,
+      "ci95_advantage": [
+        762.1855868563648,
+        819.764287280904
+      ]
+    }
+  }
+}

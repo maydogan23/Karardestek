@@ -1,0 +1,77 @@
+{
+  "method": "cost_ratio_sensitivity_retrained_per_ratio",
+  "note": "Logistics units fixed; deprivation_cap and unmet_penalty scaled by r together. Agent retrained from scratch per ratio with identical budget/seeds as the main run. Paired Wilcoxon on identical frozen scenarios.",
+  "n_seeds": 10,
+  "n_updates": 2500,
+  "n_eval_scenarios": 60,
+  "ratios": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "results": [
+    {
+      "ratio_r": 0.5,
+      "label": "2:1 logistics-dominant",
+      "deprivation_cap": 6.0,
+      "unmet_penalty": 1.0,
+      "agent_mean_cost": 4894.8839788589175,
+      "agent_std_cost": 3.7769691431401333,
+      "best_heuristic": "balancing_transfer",
+      "best_heuristic_cost": 5191.563988878366,
+      "advantage_pct": 5.714655750271243,
+      "wilcoxon_p_paired": 8.147778971559672e-12,
+      "cliffs_delta": -0.43333333333333335,
+      "advantage_ci95": [
+        285.842644546897,
+        307.0613973504965
+      ],
+      "agent_served_ratio": 0.6660119920516838,
+      "agent_faithfulness_mean": 0.5884016611929778,
+      "agent_faithfulness_std": 0.03343177159078869,
+      "random_explanation_floor": 0.04665567051034171
+    },
+    {
+      "ratio_r": 1.0,
+      "label": "1:1 (main)",
+      "deprivation_cap": 12.0,
+      "unmet_penalty": 2.0,
+      "agent_mean_cost": 6904.838195957311,
+      "agent_std_cost": 9.603798517839268,
+      "best_heuristic": "balancing_transfer",
+      "best_heuristic_cost": 7357.326868901364,
+      "advantage_pct": 6.150177652928193,
+      "wilcoxon_p_paired": 8.147778971559672e-12,
+      "cliffs_delta": -0.34055555555555556,
+      "advantage_ci95": [
+        424.78189949774224,
+        478.10718488507325
+      ],
+      "agent_served_ratio": 0.67337063800404,
+      "agent_faithfulness_mean": 0.6473402546230232,
+      "agent_faithfulness_std": 0.017525330273162127,
+      "random_explanation_floor": 0.04665567051034171
+    },
+    {
+      "ratio_r": 2.0,
+      "label": "1:2 deprivation-dominant",
+      "deprivation_cap": 24.0,
+      "unmet_penalty": 4.0,
+      "agent_mean_cost": 10891.788973595716,
+      "agent_std_cost": 12.002428916548416,
+      "best_heuristic": "balancing_transfer",
+      "best_heuristic_cost": 11688.85262894736,
+      "advantage_pct": 6.81900679779058,
+      "wilcoxon_p_paired": 8.570746990858083e-12,
+      "cliffs_delta": -0.30333333333333334,
+      "advantage_ci95": [
+        730.518347033256,
+        860.1944952574082
+      ],
+      "agent_served_ratio": 0.6760835452127666,
+      "agent_faithfulness_mean": 0.7176576432799642,
+      "agent_faithfulness_std": 0.0072304330845274385,
+      "random_explanation_floor": 0.04665567051034171
+    }
+  ]
+}
