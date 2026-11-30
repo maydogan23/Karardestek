@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Coordination ablation: value of inter-organizational transfer. Top: deterministic mechanism value (best transfer-using heuristic, transfer on vs.\ off) with paired scenario-bootstrap 95\% CI. Bottom: value to the \emph{learned} policy (transfer-OFF agents trained with identical budget and seeds; only \texttt{allow\_transfer} differs).}
+\label{tab:ablation}
+\begin{tabular}{lc}
+\toprule
+Configuration & Mean social cost \\
+\midrule
+\multicolumn{2}{l}{\emph{Mechanism value (heuristic)}} \\
+Transfer enabled & 7251 \\
+Transfer disabled & 7556 \\
+\textbf{Value of coordination} & \textbf{4.0\%} \,[3.77, 4.29] \\
+\midrule
+\multicolumn{2}{l}{\emph{Learned-policy ablation (transfer-OFF agents trained, matched budget)}} \\
+Transfer enabled (learned) & 6798 \\
+Transfer disabled (learned) & 7271 \\
+\textbf{Learned coordination value} & \textbf{6.5\%} \,[6.37, 6.64] \\
+\bottomrule
+\end{tabular}
+\end{table}

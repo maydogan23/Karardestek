@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Cost-ratio sensitivity. The agent is retrained from scratch at each logistics:deprivation ratio (10 seeds, identical budget). Advantage is vs.\ the best heuristic on a frozen 60-scenario bank; $p$ is paired one-sided Wilcoxon; CI is the 95\% bootstrap of per-scenario advantage. The agent's advantage and explanation faithfulness persist away from the 1:1 calibration.}
+\label{tab:ratio}
+\begin{tabular}{lcccccc}
+\toprule
+Ratio & Agent & Best heur. & Adv.\ \% & Cliff's $\delta$ & Served & Faithf. \\
+\midrule
+2:1 logistics-dominant & 4895 & 5192 & 5.7\% & -0.43 & 0.67 & 0.59 \\
+1:1 (main) & 6905 & 7357 & 6.2\% & -0.34 & 0.67 & 0.65 \\
+1:2 deprivation-dominant & 10892 & 11689 & 6.8\% & -0.30 & 0.68 & 0.72 \\
+\bottomrule
+\end{tabular}
+\end{table}

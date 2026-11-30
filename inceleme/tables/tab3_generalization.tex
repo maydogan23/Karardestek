@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Generalization. Top: zero-shot performance under distribution shift (agent trained on the base regime only). Bottom: scarcity spectrum, reporting both proportional advantage and absolute social cost saved.}
+\label{tab:gen}
+\begin{tabular}{lccc}
+\toprule
+Regime & Agent & Best heuristic & Advantage \\
+\midrule
+\multicolumn{4}{l}{\emph{Zero-shot distribution shift}} \\
+\quad in distribution & 6798 & 7251 & 6.2\% \\
+\quad ood higher demand & 9049 & 9652 & 6.2\% \\
+\quad ood more bursts & 9823 & 10285 & 4.5\% \\
+\quad ood severe bursts & 11440 & 11855 & 3.5\% \\
+\midrule
+\multicolumn{4}{l}{\emph{Scarcity spectrum (advantage \% / absolute saved)}} \\
+\quad scarce & 10072 & 10357 & 2.8\% / 285 \\
+\quad moderate & 6798 & 7251 & 6.2\% / 453 \\
+\quad abundant & 6020 & 6311 & 4.6\% / 291 \\
+\bottomrule
+\end{tabular}
+\end{table}
