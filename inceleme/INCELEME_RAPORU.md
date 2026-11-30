@@ -185,7 +185,26 @@ A6 hakkında ek bilgi: kodda müdahale yalnızca `first` adımında (t=0) uygula
 
 Kurulum: `default_env()`, 2500 güncelleme, 16 bölüm/güncelleme, `n_workers=1`. Değerlendirme 9000–9059 bankasında yapıldı.
 
-{{EGITIM_SONUCLARI}}
+| Koşu | Ort. maliyet | CVaR₉₀ | Service | Fidelity | Makaledeki karşılığı |
+|------|--------------|--------|---------|----------|----------------------|
+| Tohum 0, makaledeki kod | 6774,5 | 7906,1 | 0,681 | 0,656 | 6813,9 / 7950,6 / 0,677 / 0,623 |
+| Tohum 1, makaledeki kod | 6819,4 | 7982,7 | 0,677 | 0,638 | 6804,5 / 7972,2 / 0,679 / 0,683 |
+| Tohum 0, **taze senaryolarla** eğitim (A2 düzeltmesi) | **7048,5** | 8092,4 | 0,675 | 0,580 | – |
+| En iyi kural (balancing transfer) | 7250,5 | 8385,3 | 0,659 | 0,969 | 7251 |
+
+**Tekrar üretilebilirlik.** Sonuçlar bit düzeyinde aynı değil (fark ±40). Muhtemel neden farklı torch sürümü veya platform. Yine de master'daki tohum aralığının (6772–6824) içinde kalıyorlar; ana sonuç istatistiksel olarak tekrar üretiliyor. Makaleye kullanılan torch/numpy sürümleri yazılmalı.
+
+**A2'nin etkisi (tek tohum, ihtiyatlı okunmalı).** Eğitim her güncellemede yeni senaryolarla yapıldığında ajan maliyeti 6775'ten **7049**'a çıkıyor. En iyi kurala göre avantaj **%6,2'den yaklaşık %2,8'e** düşüyor; fidelity de 0,58'e iniyor. Ajan kurallardan hâlâ iyi, ama ana avantajın bir kısmı sabit 16 eğitim senaryosundan kaynaklanıyor olabilir. 10 tohumla ve düzeltilmiş kodla yeniden koşmak (2500 güncelleme, tohum başına yaklaşık 25 dakika) makalenin ana sayılarını güncellemek için şart.
+
+**Ajan ne öğreniyor?** 9000–9059 bankasında (deploy, şema) seçim sıklıkları:
+
+- **Tohum 0:** (4,2) %49, (3,3) %28, (4,3) %15, (3,2) %6, diğer %1.
+- **Tohum 1:** (4,2) %65, (4,3) %30, (1,3) %4, diğer %1.
+
+Ajan çoğunlukla tam dağıtım yapıyor ve zamanın yaklaşık yarısından fazlasında **yoksunluğu hiç okumayan "mesafe" şemasını (2)** seçiyor. Saf yoksunluk şemasını (1) hiç kullanmıyor. Bu iki sonuç doğuruyor:
+
+1. Ajanın açıklaması, büyük ölçüde "mesafe" ve "dengeli" şemalarının hangi oranda karıştırıldığını yansıtıyor (bkz. A1).
+2. Öğrenilen politika yorumlanabilir, basit bir kurala yakın: "her şeyi dağıt, çoğunlukla yakına". Bu kuralın kendisi bir baseline olarak denenmeli. Örneğin "deploy=4, şema=2/3 karışımı" sabit kuralı, ajanın avantajının ne kadarının basit bir kuraldan geldiğini gösterir.
 
 ---
 
