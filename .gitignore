@@ -1,1 +1,3 @@
 __pycache__/
+rerun_fixed/*.log
+rerun_fixed/agents/*.tmp
