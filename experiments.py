@@ -228,7 +228,9 @@ def exp_coordination_ablation(cfg, seeds, eval_seeds, n_updates, eps_per_update,
     # what happened in the main training arm.
     agents_off = []
     for sd in seeds:
-        acfg = AgentConfig(seed=sd + 100_000, hidden_dim=128,
+        # train_env_seed=sd: the OFF arm sees the SAME training scenario stream
+        # as the ON arm of seed sd (matched ablation); only allow_transfer differs.
+        acfg = AgentConfig(seed=sd + 100_000, train_env_seed=sd, hidden_dim=128,
                            episodes_per_update=eps_per_update, n_workers=n_workers,
                            device="cpu", risk_neutral=True, risk_coef=0.0)
         ag = CoordinatedMAPPO(cfg_off, acfg); ag.name = "coordinated_MARL_no_transfer"

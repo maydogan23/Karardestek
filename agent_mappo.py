@@ -119,6 +119,10 @@ class AgentConfig:
     # --- training loop ---
     episodes_per_update: int = 16  # on-policy batch (episodes collected per update)
     seed: int = 0
+    # Seed of the TRAINING scenario stream (demand, replenishment, observation
+    # noise). None -> derived from `seed`. A matched ablation can pass the same
+    # value to both arms so that they train on identical scenario streams.
+    train_env_seed: Optional[int] = None
     device: str = "cpu"
     # --- parallel rollout ---
     n_workers: int = 1             # CPU workers for episode collection (1 =
@@ -538,8 +542,20 @@ class CoordinatedMAPPO(Policy):
         return self._collect_parallel(n_episodes, n_workers)
 
     def _collect_sequential(self, n_episodes: int):
-        """Original sequential collector (fallback / single-worker)."""
-        env = DisasterAllocationEnv(self.env_cfg)
+        """Sequential collector (single-worker).
+
+        BUG FIX: the training env is created ONCE per agent and its RNG is seeded
+        from the agent's training seed, so every update draws FRESH scenarios and
+        different seeds see different scenario streams. Previously a new env was
+        built on every call with rng = default_rng(env_cfg.seed); because RNG
+        consumption does not depend on the actions, every update of every seed
+        re-trained on the SAME 16 scenarios."""
+        if getattr(self, "_train_env", None) is None:
+            self._train_env = DisasterAllocationEnv(self.env_cfg)
+            s = self.acfg.seed if self.acfg.train_env_seed is None else self.acfg.train_env_seed
+            # distinct from the evaluation (9000s) and faithfulness (9100s) banks
+            self._train_env.rng = np.random.default_rng([int(s), 20_260_001])
+        env = self._train_env
         batch = {
             "obs": {k: [] for k in range(self.n_orgs)},
             "joint_obs": [], "actions": {k: [] for k in range(self.n_orgs)},
