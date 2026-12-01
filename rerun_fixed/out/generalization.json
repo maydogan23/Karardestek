@@ -1,0 +1,59 @@
+{
+  "generalization": {
+    "zero_shot_ood": {
+      "in_distribution": {
+        "agent": 6992.850984600041,
+        "best_heuristic": 7250.513305795448,
+        "advantage_pct": 3.5537114453600678
+      },
+      "ood_higher_demand": {
+        "agent": 9297.263980208896,
+        "best_heuristic": 9651.614975121696,
+        "advantage_pct": 3.6714166056788042
+      },
+      "ood_more_bursts": {
+        "agent": 9890.211201083284,
+        "best_heuristic": 10284.789056599473,
+        "advantage_pct": 3.8365187010131114
+      },
+      "ood_severe_bursts": {
+        "agent": 11457.289750256747,
+        "best_heuristic": 11855.105033609401,
+        "advantage_pct": 3.355645371549576
+      }
+    },
+    "scarcity_spectrum": {
+      "scarce": {
+        "agent": 10205.652754466662,
+        "best_heuristic": 10356.978595509614,
+        "advantage_pct": 1.4611002586078599,
+        "served_ratio": 0.40992155883265635
+      },
+      "moderate": {
+        "agent": 6992.850984600041,
+        "best_heuristic": 7250.513305795448,
+        "advantage_pct": 3.5537114453600678,
+        "served_ratio": 0.6776096158354484
+      },
+      "abundant": {
+        "agent": 5769.932116699536,
+        "best_heuristic": 6310.913122643579,
+        "advantage_pct": 8.572151056920772,
+        "served_ratio": 0.8471293618158258
+      }
+    },
+    "stress_test": {
+      "extreme_scarce": {
+        "agent": 11962.619563165903,
+        "best_heuristic": 12196.932907294837,
+        "advantage_pct": 1.9210841439391193
+      },
+      "extreme_burst": {
+        "agent": 11486.463103397942,
+        "best_heuristic": 11910.837330719349,
+        "advantage_pct": 3.562925221276418
+      }
+    },
+    "scale_generalization": "not_supported_fixed_input_dim (honest limitation)"
+  }
+}

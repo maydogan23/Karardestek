@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Performance and explanation faithfulness in the base regime (scarcity~$=1.0$, asymmetry~$=0.9$, burst~$=0.3$). Agent values are mean~$\pm$~std over seeds; heuristics are deterministic. Lower social cost is better; higher served ratio and faithfulness are better.}
+\label{tab:main}
+\begin{tabular}{lccccc}
+\toprule
+Method & Mean cost & CVaR$_{90}$ & Gini & Served & Faithfulness \\
+\midrule
+Coordinated MARL (ours) & 6993 $\pm$ 77 & 8066 $\pm$ 72 & 0.095 & 0.68 & 0.69 \\
+\midrule
+deprivation priority & 7556 & 8747 & 0.089 & 0.63 & 0.98 \\
+balancing transfer & 7251 & 8385 & 0.090 & 0.66 & 0.97 \\
+greedy proportional & 7588 & 8775 & 0.091 & 0.62 & n/a$^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+\\[2pt]
+\footnotesize $^{\dagger}$Faithfulness is undefined for the greedy proportional rule: it allocates by demand alone and never reads the deprivation signal, so the deprivation-grounded counterfactual attribution has zero variance. Gini values are emergent (service equity is not an optimization target) and similar across methods in this regime.
+\end{table}

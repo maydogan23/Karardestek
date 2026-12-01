@@ -1,0 +1,77 @@
+{
+  "method": "cost_ratio_sensitivity_retrained_per_ratio (fixed sampler)",
+  "note": "r=1.0 row reuses the main agents (identical training config).",
+  "n_seeds": 10,
+  "n_updates": 2500,
+  "n_eval_scenarios": 60,
+  "ratios": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "results": [
+    {
+      "ratio_r": 0.5,
+      "label": "2:1 logistics-dominant",
+      "deprivation_cap": 6.0,
+      "unmet_penalty": 1.0,
+      "agent_mean_cost": 4978.498346848361,
+      "agent_std_cost": 32.33853309038207,
+      "best_heuristic": "balancing_transfer",
+      "best_heuristic_cost": 5191.563988878366,
+      "advantage_pct": 4.104074272925186,
+      "wilcoxon_p_paired": 8.570746990858083e-12,
+      "cliffs_delta": -0.3383333333333333,
+      "advantage_ci95": [
+        198.4757123464322,
+        226.36188007521704
+      ],
+      "agent_served_ratio": 0.6710284211658994,
+      "agent_faithfulness_mean": 0.5867685365414924,
+      "agent_faithfulness_std": 0.06981076554796616,
+      "random_explanation_floor": 0.04665567051034171
+    },
+    {
+      "ratio_r": 1.0,
+      "label": "1:1 (main)",
+      "deprivation_cap": 12.0,
+      "unmet_penalty": 2.0,
+      "agent_mean_cost": 7096.497317444479,
+      "agent_std_cost": 74.2705900403976,
+      "best_heuristic": "balancing_transfer",
+      "best_heuristic_cost": 7357.326868901364,
+      "advantage_pct": 3.5451673699503985,
+      "wilcoxon_p_paired": 2.112047441184995e-11,
+      "cliffs_delta": -0.22166666666666668,
+      "advantage_ci95": [
+        224.73185758106183,
+        293.4603215226707
+      ],
+      "agent_served_ratio": 0.6723358963271302,
+      "agent_faithfulness_mean": 0.6636220620107047,
+      "agent_faithfulness_std": 0.06717971876599943,
+      "random_explanation_floor": 0.04665567051034171
+    },
+    {
+      "ratio_r": 2.0,
+      "label": "1:2 deprivation-dominant",
+      "deprivation_cap": 24.0,
+      "unmet_penalty": 4.0,
+      "agent_mean_cost": 11246.234082594125,
+      "agent_std_cost": 80.69739386922654,
+      "best_heuristic": "balancing_transfer",
+      "best_heuristic_cost": 11688.85262894736,
+      "advantage_pct": 3.786672314244882,
+      "wilcoxon_p_paired": 8.301265779151991e-11,
+      "cliffs_delta": -0.1938888888888889,
+      "advantage_ci95": [
+        362.4780069965899,
+        517.24220380434
+      ],
+      "agent_served_ratio": 0.6712508061458403,
+      "agent_faithfulness_mean": 0.6871912505532186,
+      "agent_faithfulness_std": 0.08586177191305319,
+      "random_explanation_floor": 0.04665567051034171
+    }
+  ]
+}

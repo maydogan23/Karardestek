@@ -1,0 +1,73 @@
+{
+  "coordination_ablation": {
+    "transfer_on_cost": [
+      7250.513305795448
+    ],
+    "transfer_off_cost": [
+      7555.642697804863
+    ],
+    "coordination_value_pct": 4.038430669810048,
+    "coordination_value_ci95": [
+      3.768506086719702,
+      4.2942504515650235
+    ],
+    "method": "clean_deterministic_heuristic_mechanism",
+    "per_policy": {
+      "balancing_transfer": {
+        "transfer_on": 7250.513305795448,
+        "transfer_off": 7555.642697804863,
+        "value_pct": 4.038430669810048,
+        "value_pct_ci95": [
+          3.768506086719702,
+          4.2942504515650235
+        ]
+      },
+      "deprivation_priority": {
+        "transfer_on": 7555.642697804863,
+        "transfer_off": 7555.642697804863,
+        "value_pct": 0.0,
+        "value_pct_ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "note": "Mechanism value via heuristic transfer on/off, with paired scenario-bootstrap 95% CI. See learned_coordination_value for the policy-learned coordination contribution."
+  },
+  "coordination_ablation_learned": {
+    "transfer_on_cost": [
+      7029.504042303215,
+      6897.771973241481,
+      6965.536926043476,
+      7124.819432394287,
+      6928.741881916034,
+      7042.7040334039575,
+      7078.834174607605,
+      6980.6213329431175,
+      6866.097081266055,
+      7013.878967881178
+    ],
+    "transfer_off_cost": [
+      7295.417234719555,
+      7288.953217871264,
+      7284.100279990563,
+      7309.580553525155,
+      7288.953146794938,
+      7291.556700488731,
+      7288.196442025562,
+      7314.487342956304,
+      7284.024583335075,
+      7289.981123891076
+    ],
+    "coordination_value_pct": 4.1224795332951665,
+    "coordination_value_ci95_overseeds": [
+      3.5068096420156163,
+      4.736599112162499
+    ],
+    "coordination_value_ci95_paired_scenarios": [
+      3.654084994732548,
+      4.5771982487341125
+    ],
+    "method": "learned_policy_ablation_matched_budget_and_scenario_stream"
+  }
+}

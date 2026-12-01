@@ -1,0 +1,14 @@
+\begin{table}[t]
+\centering
+\caption{Statistical significance of the agent's cost reduction vs.\ each heuristic (10 seeds, 60 scenarios). Paired Wilcoxon signed-rank test (one-sided), Cliff's $\delta$ (effect size), and 95\% bootstrap CI of the per-scenario advantage. Effect-size thresholds (Romano et al.): $|\delta|\geq0.33$ medium, $\geq0.47$ large.}
+\label{tab:stats}
+\begin{tabular}{lcccc}
+\toprule
+Comparison & Agent & Rival & $p$ (Wilcoxon) & Cliff's $\delta$ \quad 95\% CI \\
+\midrule
+vs.\ deprivation priority & 6993 & 7556 & $8e-12$ & $-0.51$ \quad [520, 606] \\
+vs.\ balancing transfer & 6993 & 7251 & $5e-11$ & $-0.25$ \quad [217, 300] \\
+vs.\ greedy proportional & 6993 & 7588 & $8e-12$ & $-0.54$ \quad [553, 638] \\
+\bottomrule
+\end{tabular}
+\end{table}
